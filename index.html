@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد تعاملی عملکرد منابع انسانی و جذب پیش‌دستانه — کارخانه بهاران گل (۱۴۰۳–۱۴۰۵)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --steel: #1e4976;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #dc2626;
+    }
+    body {
+      font-family: 'Vazirmatn', 'Noto Sans Arabic', 'Tahoma', 'Segoe UI', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #0f2544;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 37, 68, 0.22);
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-hero {
+      background: linear-gradient(135deg, #0b1c36 0%, #163a63 55%, #1e4976 100%);
+    }
+    .insight-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .insight-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 37, 68, 0.14);
+    }
+    input[type="range"] {
+      accent-color: #0f2544;
+    }
+    .heat-cell {
+      transition: transform 0.15s ease;
+    }
+    .heat-cell:hover {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Password Auth Gate (Salted SHA-256) -->
+  <div id="auth-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 glass-hero">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7 sm:p-8 border border-slate-200 text-right">
+      <div class="flex items-center justify-center w-14 h-14 rounded-2xl bg-[#0f2544] text-amber-300 mx-auto mb-4 shadow-md">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <h2 class="text-xl font-extrabold text-slate-900 text-center">ورود به داشبورد محرمانه منابع انسانی</h2>
+      <p class="text-xs text-slate-500 text-center mt-1.5 leading-5">کارخانه بهاران گل کمالشهر | کارنامه ۲ ساله و پیش‌بینی ۱۴۰۶</p>
+
+      <form id="auth-form" class="mt-6 space-y-4">
+        <div>
+          <label for="auth-password" class="block text-xs font-bold text-slate-700 mb-1.5">رمز عبور مدیریتی</label>
+          <div class="relative">
+            <input id="auth-password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••••••" class="w-full px-4 py-3 pl-11 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0f2544] focus:border-[#0f2544]" required />
+            <button type="button" id="toggle-pwd-vis" aria-label="نمایش رمز عبور" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div id="auth-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 text-center">
+          رمز عبور واردشده نادرست است. لطفاً دوباره تلاش کنید.
+        </div>
+        <button type="submit" id="auth-submit" class="w-full py-3 rounded-xl bg-[#0f2544] hover:bg-[#163a63] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>ورود به داشبورد</span>
+        </button>
+      </form>
+      <p class="text-[11px] text-slate-400 text-center mt-5">احراز هویت امن مبتنی بر هش <span dir="ltr">SHA-256</span></p>
+    </div>
+  </div>
+
+  <!-- Protected Dashboard Shell -->
+  <div id="app-shell" class="hidden">
+
+  <!-- Top Executive Header -->
+  <header class="glass-hero text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-bold mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>کارنامه ۲ ساله مدیریت منابع انسانی | ۲۳ ماه دیتای SAP HR (دی ۱۴۰۳ تا آبان ۱۴۰۵)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">داشبورد هوشمند منابع انسانی کارخانه بهاران گل</h1>
+          <p class="text-slate-200 text-sm mt-1">تحلیل ۱۳٬۹۲۷ رکورد ماهانه | ۹۲۵ پرسنل یکتا | ۶۴۷ نفر فعال در آبان ۱۴۰۵ | نقشه راه جذب پیش‌دستانه ۱۴۰۶</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="lock-dashboard-btn" title="قفل کردن داشبورد" class="bg-white/10 hover:bg-white/20 border border-white/25 rounded-xl px-3 py-2 text-xs font-bold text-slate-100 flex items-center gap-1.5 transition">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>قفل صفحه</span>
+          </button>
+          <div class="bg-emerald-500/20 border border-emerald-400/40 rounded-xl px-4 py-2.5 text-center">
+            <div class="text-xs text-emerald-200">دستاورد کلیدی ۲ ساله</div>
+            <div class="text-lg font-extrabold text-emerald-300" dir="ltr">30.3% → 15.8%</div>
+            <div class="text-[11px] text-emerald-100">کاهش ۴۸٪ ترن‌اور سالانه</div>
+          </div>
+          <div class="bg-amber-500/20 border border-amber-400/40 rounded-xl px-4 py-2.5 text-center">
+            <div class="text-xs text-amber-200">مهم‌ترین کشف پنهان</div>
+            <div class="text-lg font-extrabold text-amber-300">۱۰۰٪ ماندگاری</div>
+            <div class="text-[11px] text-amber-100">در ۳۳ کارگر ارتقایافته به اپراتور</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <nav class="mt-6 flex flex-wrap gap-2 bg-white/10 p-1.5 rounded-2xl backdrop-blur-sm border border-white/15" aria-label="بخش‌های داشبورد">
+        <button type="button" data-tab="overview" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/15">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>کارنامه ۲ ساله و روندها</span>
+        </button>
+        <button type="button" data-tab="insights" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/15">
+          <i data-lucide="lightbulb" class="w-4 h-4"></i>
+          <span>فکت‌های شگفت‌انگیز (۶ کشف پنهان)</span>
+        </button>
+        <button type="button" data-tab="depts" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/15">
+          <i data-lucide="factory" class="w-4 h-4"></i>
+          <span>دپارتمان‌ها و مشاغل</span>
+        </button>
+        <button type="button" data-tab="demo" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/15">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>دموگرافیک و ماتریس ریسک</span>
+        </button>
+        <button type="button" data-tab="simulator" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-100 hover:bg-white/15">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>شبیه‌ساز جذب پیش‌دستانه ۱۴۰۶</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 1: EXECUTIVE OVERVIEW & 2-YEAR SCORECARD                           -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-overview" class="tab-panel active space-y-6">
+      <!-- Period Filter Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-2 text-slate-700 text-sm font-bold">
+          <i data-lucide="calendar-range" class="w-4 h-4 text-sky-700"></i>
+          <span>فیلتر بازه زمانی برای شاخص‌ها و نمودارها:</span>
+        </div>
+        <div class="flex flex-wrap gap-2" id="period-controls">
+          <button type="button" data-period="all" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0f2544] text-white">کل ۲۳ ماه (دی ۴۰۳–آبان ۴۰۵)</button>
+          <button type="button" data-period="y1" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">سال اول (دی ۴۰۳–آذر ۴۰۴)</button>
+          <button type="button" data-period="y2" class="period-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">سال دوم (دی ۴۰۴–آبان ۴۰۵)</button>
+        </div>
+      </div>
+
+      <!-- Dynamic KPI Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-[#0f2544]">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">میانگین پرسنل فعال</span>
+            <span class="p-2 rounded-lg bg-slate-100 text-[#0f2544]"><i data-lucide="users" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpi-hc" class="text-2xl font-extrabold text-slate-900 mt-2">۵۹۳.۲ نفر</div>
+          <div id="kpi-hc-sub" class="text-xs text-emerald-700 font-semibold mt-1">پایان دوره: ۶۴۷ نفر (+۲۹ ارگانیک + ۵۶ انتقال)</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-emerald-600">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">نرخ ترن‌اور سالانه شده</span>
+            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-700"><i data-lucide="trending-down" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpi-to" class="text-2xl font-extrabold text-emerald-700 mt-2">۲۳.۲٪</div>
+          <div id="kpi-to-sub" class="text-xs text-slate-600 mt-1">افت از ۳۰.۳٪ سال اول به ۱۵.۸٪ سال دوم</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-sky-600">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">استخدام واقعی در برابر خروج</span>
+            <span class="p-2 rounded-lg bg-sky-50 text-sky-700"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpi-flows" class="text-2xl font-extrabold text-sky-800 mt-2">۲۸۹ ورودی / ۲۶۳ خروجی</div>
+          <div id="kpi-flows-sub" class="text-xs text-slate-600 mt-1">خالص جذب واقعی: +۲۶ نفر (بدون انتقال قنادی)</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-t-4 border-t-amber-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">نرخ ماندگاری سالانه (Retention)</span>
+            <span class="p-2 rounded-lg bg-amber-50 text-amber-700"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+          </div>
+          <div id="kpi-ret" class="text-2xl font-extrabold text-amber-700 mt-2">۷۶.۸٪</div>
+          <div id="kpi-ret-sub" class="text-xs text-slate-600 mt-1">جهش +۱۴.۵ واحد درصدی در سال دوم (۸۴.۲٪)</div>
+        </div>
+      </div>
+
+      <!-- Main Dual Axis Chart -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">روند ماهانه تعداد پرسنل فعال و نرخ ترن‌اور ماهانه</h2>
+            <p class="text-xs text-slate-500">ستون‌های نارنجی (سال اول) در برابر ستون‌های سبز (سال دوم) نشان‌دهنده تثبیت ساختاری از دی ۱۴۰۴ است</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            اردیبهشت ۱۴۰۴: +۵۶ نفر انتقال ساختاری بیزینس قنادی
+          </span>
+        </div>
+        <div class="relative h-80">
+          <canvas id="chart-monthly-dual"></canvas>
+        </div>
+      </div>
+
+      <!-- 2 Side-by-side Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">کارنامه ۲ ساله مدیریت: مقایسه سال اول و سال دوم</h3>
+          <p class="text-xs text-slate-500 mb-4">کاهش ۷۲٪ خروجی غیرداوطلبانه (ارتقای کیفیت جذب) و کاهش ۳۳٪ خروجی داوطلبانه</p>
+          <div class="relative h-72">
+            <canvas id="chart-y1-y2"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">موازنه ورودی واقعی (استخدام) در برابر کل خروجی ماهانه</h3>
+          <p class="text-xs text-slate-500 mb-4">تفکیک دقیق استخدام‌های ارگانیک (۲۸۹ نفر) از انتقال ساختاری اردیبهشت ۱۴۰۴</p>
+          <div class="relative h-72">
+            <canvas id="chart-hires-exits"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-area Summary Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-500">تولید (Production)</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">۴۷۳ نفر فعال</div>
+            <div class="text-xs text-rose-700 font-semibold mt-0.5">۲۳۶ خروجی در ۲۳ ماه | ترن‌اور سالانه: ۲۷.۲٪</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-extrabold text-sm">۷۳٪</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-500">ستاد کارخانه (Staff)</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">۱۰۹ نفر فعال</div>
+            <div class="text-xs text-emerald-700 font-semibold mt-0.5">۲۶ خروجی در ۲۳ ماه | ترن‌اور سالانه: ۱۴.۶٪</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold text-sm">۱۷٪</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-500">بیزینس قنادی (Confect Bus)</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">۶۵ نفر فعال</div>
+            <div class="text-xs text-sky-700 font-semibold mt-0.5">۱۶ خروجی در ۲۳ ماه | ترن‌اور سالانه: ۱۷.۲٪</div>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-extrabold text-sm">۱۰٪</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 2: HIDDEN & NON-OBVIOUS INSIGHTS LAB                               -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-insights" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-l from-amber-50 to-white border border-amber-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="radar" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">۶ حقیقت پنهان در داده‌ها که احتمالاً در گزارش‌های معمولی دیده نشده‌اند</h2>
+          <p class="text-sm text-slate-600 mt-0.5">این استنتاج‌ها فراتر از روند فصلی نیمه دوم سال هستند و با داده‌کاوی روی چرخه عمر ۹۲۵ پرسنل یکتا استخراج شده‌اند.</p>
+        </div>
+      </div>
+
+      <!-- Top 3 Insight Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <article class="insight-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-r-4 border-r-emerald-600">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">کشف ۱ | قوی‌ترین واکسن ضدترن‌اور</span>
+          <h3 class="text-base font-extrabold text-slate-900">مصونیت ۱۰۰٪ با ارتقا به «اپراتور تولید»</h3>
+          <p class="text-xs text-slate-600 leading-6 mt-2">
+            از <strong>۳۳ کارگر تولید</strong> که طی این ۲۳ ماه به سمت <strong>اپراتور تولید</strong> ارتقا یافتند، <strong>هر ۳۳ نفر (۱۰۰٪) هنوز فعال‌اند!</strong> همچنین از ۱۱۴ نفر دارای جابه‌جایی شغلی داخلی، ۹۹.۱٪ ماندگارند؛ در حالی که ماندگاری افراد بدون تغییر شغلی فقط ۶۵.۸٪ است.
+          </p>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs font-bold text-emerald-700">
+            پیشنهاد: تعریف مسیر رسمی «کارگر ← اپراتور» در ماه ششم.
+          </div>
+        </article>
+
+        <article class="insight-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-r-4 border-r-rose-600">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-bold mb-2">کشف ۲ | هشدار خاموش سال دوم</span>
+          <h3 class="text-base font-extrabold text-slate-900">معجزه در کف تولید، اما جهش ریزش در لایه تخصصی!</h3>
+          <p class="text-xs text-slate-600 leading-6 mt-2">
+            در سال دوم ترن‌اور خط <strong>آردی نیمکت</strong> از ۴۵.۱٪ به ۱۴.۱٪ سقوط کرد؛ اما برخلاف جریان کل کارخانه، خط <strong>گلوتن‌فری</strong> بدتر شد (۵۷.۹٪ ← ۶۷.۲٪) و ترن‌اور رده <strong>کارشناس ارشد</strong> (۱۷.۳٪ ← ۲۸.۰٪) و <strong>رئیس</strong> (۰٪ ← ۱۸.۴٪) جهش داشت!
+          </p>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs font-bold text-rose-700">
+            پیشنهاد: بازنگری فوری جبران خدمات رده کارشناس ارشد و ممیزی خط گلوتن‌فری.
+          </div>
+        </article>
+
+        <article class="insight-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 border-r-4 border-r-sky-600">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-xs font-bold mb-2">کشف ۳ | پارادوکس جغرافیایی</span>
+          <h3 class="text-base font-extrabold text-slate-900">کارگر بومی ۱۱٪ بیشتر از غیربومی می‌رود!</h3>
+          <p class="text-xs text-slate-600 leading-6 mt-2">
+            برخلاف تصور رایج، حتی وقتی <strong>فقط شغل کارگر تولید</strong> را کنترل می‌کنیم، ترن‌اور سالانه کارگران <strong>بومی (البرز و تهران) ۴۹.۱٪</strong> و کارگران <strong>غیربومی ۳۸.۰٪</strong> است (مثلاً تبریز ۴.۴٪، هشترود ۱۱.۶٪، سنقر ۰٪).
+          </p>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs font-bold text-sky-700">
+            استنتاج: گزینه‌های شغلی موازی در کرج/تهران باعث ترک سریع‌تر بومی‌هاست.
+          </div>
+        </article>
+      </div>
+
+      <!-- Visual Charts for Hidden Insights -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-base font-extrabold text-slate-900">کشف ۴: دیوار ۳۰ روزه (منحنی بقای ورودی‌های جدید)</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">۱۹.۱٪ ریزش در ماه اول!</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">ردیابی دقیق ۱۳۶ استخدامی دارای پنجره کامل یک‌ساله: از هر ۵ تازه‌وارد، ۱ نفر قبل از اولین حقوق کامل می‌رود</p>
+          <div class="relative h-72">
+            <canvas id="chart-survival"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-base font-extrabold text-slate-900">اثر شگفت‌انگیز ارتقا و جابه‌جایی داخلی بر ماندگاری</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">اختلاف ۳۴ واحد درصدی</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">مقایسه نرخ ماندگاری فعلی (آبان ۱۴۰۵) میان گروه‌های دارای تحرک شغلی در برابر سایر پرسنل</p>
+          <div class="relative h-72">
+            <canvas id="chart-mobility"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-base font-extrabold text-slate-900">کشف ۵: الگوی کاملاً متفاوت خروج زنان و مردان</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">علل متفاوت ریزش</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">در مردان «ترک کار بدون اطلاع» ۳۰٪ است (خطوط خامه و گلوتن‌فری)؛ در زنان «عدم تمدید کارفرما» ۳۳٪ است (آردی و شکلات)</p>
+          <div class="relative h-72">
+            <canvas id="chart-gender-reason"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-base font-extrabold text-slate-900">کشف ۶: پارادوکس بومی در برابر غیربومی + صفر شدن عدم شروع</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">کنترل‌شده در شغل کارگر تولید</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">مقایسه نرخ ترن‌اور سالانه بومی/غیربومی در کل سازمان و به‌طور خالص داخل شغل کارگر تولید</p>
+          <div class="relative h-72">
+            <canvas id="chart-local-paradox"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 3: DEPARTMENTS & JOBS DEEP DIVE                                    -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-depts" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">قهرمانان بهبود در برابر کانون‌های مقاوم (سال ۱ به سال ۲)</h3>
+          <p class="text-xs text-slate-500 mb-4">آردی نیمکت (۳۱٪- بهبود) و شکلات نیمکت (۱۹.۶٪- بهبود) در برابر رشد ریزش در گلوتن‌فری (۹.۳٪+)</p>
+          <div class="relative h-80">
+            <canvas id="chart-cc-y1-y2"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">تغییر ترن‌اور به تفکیک رده سازمانی (سال اول ← سال دوم)</h3>
+          <p class="text-xs text-slate-500 mb-4">نصف شدن ترن‌اور کارگر و کارشناس در برابر افزایش ترن‌اور کارشناس ارشد و رئیس در سال دوم</p>
+          <div class="relative h-80">
+            <canvas id="chart-level-y1-y2"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Filterable Jobs Table -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">جدول تعاملی تحلیل مشاغل کلیدی (قانون پارتو: ۷۱.۲٪ خروج فقط در ۲ شغل)</h3>
+            <p class="text-xs text-slate-500">جستجو و فیلتر بر اساس سطح ریسک برای هدف‌گذاری جذب و آموزش</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="job-search" type="text" placeholder="جستجوی نام شغل..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600" />
+            <div class="flex gap-1" id="risk-filters">
+              <button type="button" data-risk="all" class="risk-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f2544] text-white">همه</button>
+              <button type="button" data-risk="high" class="risk-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100">بحرانی (≥۲۵٪)</button>
+              <button type="button" data-risk="med" class="risk-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100">متوسط</button>
+              <button type="button" data-risk="low" class="risk-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">پایدار (&lt;۱۵٪)</button>
+            </div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs">
+                <th class="py-3 px-3 font-bold">عنوان شغل</th>
+                <th class="py-3 px-3 font-bold text-center">فعال (آبان ۴۰۵)</th>
+                <th class="py-3 px-3 font-bold text-center">خروجی ۲۳ ماه</th>
+                <th class="py-3 px-3 font-bold text-center">داوطلبانه / غیرداوطلبانه</th>
+                <th class="py-3 px-3 font-bold">نرخ ترن‌اور سالانه</th>
+                <th class="py-3 px-3 font-bold text-center">وضعیت</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 4: DEMOGRAPHICS & COMPOUND RISK MATRIX                             -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-demo" class="tab-panel space-y-6">
+      <!-- Compound Risk Heatmap (Age x Marital) -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">ماتریس حرارتی ریسک ترکیبی (سن × وضعیت تاهل) — اختلاف ۳.۵ برابری!</h2>
+            <p class="text-xs text-slate-500">نرخ ترن‌اور سالانه هر سلول بر اساس ۲۳ ماه داده واقعی (تاهل در همه گروه‌های سنی ریسک را به نصف کاهش می‌دهد)</p>
+          </div>
+          <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">میانگین سن فعال‌ها: ۳۷.۷ سال | بالای ۵۵ سال: فقط ۶ نفر (۰.۹٪)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-separate border-spacing-2 text-xs">
+            <thead>
+              <tr class="text-slate-600">
+                <th class="p-2 text-right font-extrabold">وضعیت تاهل \ بازه سنی</th>
+                <th class="p-2 font-extrabold bg-slate-50 rounded-lg">زیر ۲۵ سال</th>
+                <th class="p-2 font-extrabold bg-slate-50 rounded-lg">۲۵ تا ۳۴ سال</th>
+                <th class="p-2 font-extrabold bg-slate-50 rounded-lg">۳۵ تا ۴۴ سال</th>
+                <th class="p-2 font-extrabold bg-slate-50 rounded-lg">۴۵ سال و بالاتر</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 text-right font-extrabold text-slate-800 bg-slate-50 rounded-xl">مجرد (۳۵.۵٪ پرسنل)</td>
+                <td class="heat-cell p-3 rounded-xl bg-rose-600 text-white"><div class="text-lg font-extrabold">۵۳.۷٪</div><div class="text-[11px] opacity-90">۴۶ خروجی | ریسک بحرانی</div></td>
+                <td class="heat-cell p-3 rounded-xl bg-rose-400 text-white"><div class="text-lg font-extrabold">۳۵.۶٪</div><div class="text-[11px] opacity-90">۵۲ خروجی | ریسک بالا</div></td>
+                <td class="heat-cell p-3 rounded-xl bg-amber-400 text-slate-900"><div class="text-lg font-extrabold">۲۸.۴٪</div><div class="text-[11px]">۴۱ خروجی | ریسک متوسط-بالا</div></td>
+                <td class="heat-cell p-3 rounded-xl bg-amber-200 text-slate-900"><div class="text-lg font-extrabold">۲۴.۶٪</div><div class="text-[11px]">۷ خروجی | متوسط</div></td>
+              </tr>
+              <tr>
+                <td class="p-3 text-right font-extrabold text-slate-800 bg-slate-50 rounded-xl">متاهل (۶۴.۵٪ پرسنل)</td>
+                <td class="heat-cell p-3 rounded-xl bg-amber-300 text-slate-900"><div class="text-lg font-extrabold">۳۲.۳٪</div><div class="text-[11px]">۵ خروجی | جمعیت محدود</div></td>
+                <td class="heat-cell p-3 rounded-xl bg-amber-100 text-slate-800"><div class="text-lg font-extrabold">۲۲.۴٪</div><div class="text-[11px]">۳۹ خروجی | متعادل</div></td>
+                <td class="heat-cell p-3 rounded-xl bg-emerald-500 text-white"><div class="text-lg font-extrabold">۱۶.۶٪</div><div class="text-[11px] opacity-90">۶۴ خروجی | هسته پایدار (۲۰۰ نفر)</div></td>
+                <td class="heat-cell p-3 rounded-xl bg-emerald-700 text-white"><div class="text-lg font-extrabold">۱۵.۲٪</div><div class="text-[11px] opacity-90">۲۴ خروجی | پایدارترین گروه</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Demographic Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">تحصیلات: ترکیب فعلی در برابر نرخ ترن‌اور سالانه</h3>
+          <p class="text-xs text-slate-500 mb-4">کارشناسی ارشد (۱۴.۵٪) پایدارترین گروه؛ دیپلم (۲۶.۹٪) و ابتدایی (۲۵.۶٪) بیشترین حجم خروج</p>
+          <div class="relative h-72">
+            <canvas id="chart-edu"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">۱۰ شهر برتر محل تولد: نرخ ترن‌اور سالانه (%)</h3>
+          <p class="text-xs text-slate-500 mb-4">تهران (۲۹.۷٪)، کرمانشاه (۲۹.۴٪) و کرج (۲۷.۵٪) در برابر ماندگاری فوق‌العاده تبریز (۴.۴٪) و سنقر (۰٪)</p>
+          <div class="relative h-72">
+            <canvas id="chart-cities"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h3 class="text-base font-extrabold text-slate-900 mb-1">مقایسه توزیع سابقه: پرسنل فعال (آبان ۴۰۵) در برابر پرسنل خارج‌شده</h3>
+        <p class="text-xs text-slate-500 mb-4">۶۱.۱٪ کل خروجی‌ها زیر ۱ سال سابقه داشته‌اند؛ در حالی که ۵۳.۵٪ پرسنل فعال فعلی بالای ۳ سال سابقه دارند (هسته بسیار مستحکم)</p>
+        <div class="relative h-72">
+          <canvas id="chart-tenure-compare"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <!-- TAB 5: INTERACTIVE 12-MONTH PROACTIVE HIRING SIMULATOR                 -->
+    <!-- ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="tab-simulator" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">شبیه‌ساز زنده جذب پیش‌دستانه ۱۴۰۶ (آذر ۱۴۰۵ تا آبان ۱۴۰۶)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">اسلایدرها را تغییر دهید تا سهمیه جذب ماهانه، بودجه نفر-استخدام و سهم هر شغل به‌صورت لحظه‌ای محاسبه شود</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="base" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f2544] text-white">سناریوی پایه (سال دوم)</button>
+            <button type="button" data-preset="opt" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">بهبود آنبوردینگ (هدف ۱۲٪)</button>
+            <button type="button" data-preset="growth" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100">توسعه خطوط (+۱۰٪ رشد)</button>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-5">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="flex justify-between text-xs font-bold mb-2">
+              <label for="sl-to" class="text-slate-700">نرخ ترن‌اور سالانه هدف</label>
+              <span id="val-to" class="text-[#0f2544] font-extrabold">15.7%</span>
+            </div>
+            <input id="sl-to" type="range" min="10" max="25" step="0.1" value="15.7" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>۱۰٪ (ایده‌آل)</span><span>۱۵.۷٪ (سال دوم)</span><span>۲۵٪</span></div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="flex justify-between text-xs font-bold mb-2">
+              <label for="sl-growth" class="text-slate-700">رشد ارگانیک سالانه پرسنل</label>
+              <span id="val-growth" class="text-[#0f2544] font-extrabold">5.0%</span>
+            </div>
+            <input id="sl-growth" type="range" min="0" max="15" step="0.5" value="5.0" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>۰٪ (تثبیت)</span><span>۵٪ (پایه)</span><span>۱۵٪ (توسعه)</span></div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="flex justify-between text-xs font-bold mb-2">
+              <label for="sl-buf" class="text-slate-700">بافر جبران ترک کار ۹۰ روزه</label>
+              <span id="val-buf" class="text-[#0f2544] font-extrabold">15.0%</span>
+            </div>
+            <input id="sl-buf" type="range" min="5" max="25" step="1" value="15" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>۵٪</span><span>۱۵٪ (هدف)</span><span>۲۵٪ (وضعیت فعلی)</span></div>
+          </div>
+        </div>
+
+        <!-- Live Calculated KPI Outputs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-center">
+            <div class="text-xs font-bold text-amber-800">خروجی پیش‌بینی‌شده ۱۲ ماه</div>
+            <div id="sim-exits" class="text-2xl font-extrabold text-amber-900 mt-1">۱۰۵ نفر</div>
+          </div>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-4 text-center">
+            <div class="text-xs font-bold text-sky-800">نیاز رشد ارگانیک</div>
+            <div id="sim-growth" class="text-2xl font-extrabold text-sky-900 mt-1">۳۶ نفر</div>
+          </div>
+          <div class="rounded-xl bg-[#0f2544] text-white p-4 text-center shadow-md">
+            <div class="text-xs font-bold text-slate-200">کل جذب پیش‌دستانه مورد نیاز</div>
+            <div id="sim-total" class="text-2xl font-extrabold text-amber-300 mt-1">۱۶۵ نفر</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <div class="text-xs font-bold text-emerald-800">پرسنل هدف آبان ۱۴۰۶</div>
+            <div id="sim-endhc" class="text-2xl font-extrabold text-emerald-900 mt-1">۶۸۳ نفر</div>
+          </div>
+        </div>
+
+        <!-- Forecast Chart -->
+        <div class="relative h-80">
+          <canvas id="chart-forecast"></canvas>
+        </div>
+      </div>
+
+      <!-- Dynamic Role Quota Allocation -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">تخصیص خودکار سهمیه جذب ۱۲ ماهه به تفکیک شغل (به‌روزرسانی زنده)</h3>
+        <div id="role-quota-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-8">
+    تهیه‌شده بر پایه داده‌های واقعی SAP HR کارخانه بهاران گل کمالشهر و بیزینس قنادی (دی ۱۴۰۳ تا آبان ۱۴۰۵) — تمامی شاخص‌ها با اکسل و گزارش PDF پیوست هم‌تراز است.
+  </footer>
+  </div>
+
+  <script>
+    // ── 1. Grounded Dataset (100% Verified from tarkibi.xlsx) ─────────────────
+    const MONTHLY = [
+      { m: 'دی ۴۰۳', yr: 'y1', hc: 562, hires: 32, trans: 0, exits: 35, vol: 24, invol: 9, to: 6.21 },
+      { m: 'بهمن ۴۰۳', yr: 'y1', hc: 594, hires: 40, trans: 0, exits: 8, vol: 7, invol: 1, to: 1.38 },
+      { m: 'اسفند ۴۰۳', yr: 'y1', hc: 578, hires: 2, trans: 0, exits: 18, vol: 17, invol: 1, to: 3.07 },
+      { m: 'فروردین ۴۰۴', yr: 'y1', hc: 568, hires: 3, trans: 0, exits: 13, vol: 8, invol: 4, to: 2.27 },
+      { m: 'اردیبهشت ۴۰۴', yr: 'y1', hc: 597, hires: 2, trans: 56, exits: 29, vol: 4, invol: 25, to: 4.98 },
+      { m: 'خرداد ۴۰۴', yr: 'y1', hc: 590, hires: 0, trans: 0, exits: 7, vol: 0, invol: 7, to: 1.18 },
+      { m: 'تیر ۴۰۴', yr: 'y1', hc: 580, hires: 1, trans: 0, exits: 11, vol: 6, invol: 5, to: 1.88 },
+      { m: 'مرداد ۴۰۴', yr: 'y1', hc: 576, hires: 1, trans: 0, exits: 5, vol: 0, invol: 4, to: 0.87 },
+      { m: 'شهریور ۴۰۴', yr: 'y1', hc: 567, hires: 2, trans: 0, exits: 11, vol: 8, invol: 1, to: 1.92 },
+      { m: 'مهر ۴۰۴', yr: 'y1', hc: 570, hires: 20, trans: 0, exits: 17, vol: 12, invol: 2, to: 2.99 },
+      { m: 'آبان ۴۰۴', yr: 'y1', hc: 568, hires: 12, trans: 0, exits: 14, vol: 9, invol: 3, to: 2.46 },
+      { m: 'آذر ۴۰۴', yr: 'y1', hc: 582, hires: 21, trans: 0, exits: 7, vol: 7, invol: 0, to: 1.22 },
+      { m: 'دی ۴۰۴', yr: 'y2', hc: 595, hires: 23, trans: 0, exits: 10, vol: 7, invol: 3, to: 1.70 },
+      { m: 'بهمن ۴۰۴', yr: 'y2', hc: 600, hires: 20, trans: 0, exits: 15, vol: 15, invol: 0, to: 2.51 },
+      { m: 'اسفند ۴۰۴', yr: 'y2', hc: 597, hires: 7, trans: 0, exits: 10, vol: 7, invol: 2, to: 1.67 },
+      { m: 'فروردین ۴۰۵', yr: 'y2', hc: 591, hires: 4, trans: 0, exits: 10, vol: 6, invol: 4, to: 1.68 },
+      { m: 'اردیبهشت ۴۰۵', yr: 'y2', hc: 610, hires: 22, trans: 0, exits: 3, vol: 3, invol: 0, to: 0.50 },
+      { m: 'خرداد ۴۰۵', yr: 'y2', hc: 615, hires: 13, trans: 0, exits: 8, vol: 2, invol: 2, to: 1.31 },
+      { m: 'تیر ۴۰۵', yr: 'y2', hc: 617, hires: 3, trans: 0, exits: 1, vol: 1, invol: 0, to: 0.16 },
+      { m: 'مرداد ۴۰۵', yr: 'y2', hc: 609, hires: 2, trans: 0, exits: 10, vol: 6, invol: 4, to: 1.63 },
+      { m: 'شهریور ۴۰۵', yr: 'y2', hc: 604, hires: 0, trans: 0, exits: 5, vol: 5, invol: 0, to: 0.82 },
+      { m: 'مهر ۴۰۵', yr: 'y2', hc: 626, hires: 27, trans: 0, exits: 5, vol: 4, invol: 1, to: 0.81 },
+      { m: 'آبان ۴۰۵', yr: 'y2', hc: 647, hires: 32, trans: 0, exits: 11, vol: 10, invol: 1, to: 1.73 },
+    ];
+
+    const JOBS_DATA = [
+      { name: 'کارگر تولید', hc: 217, exits: 174, vol: 127, invol: 44, to: 42.7 },
+      { name: 'کارگر انبار', hc: 48, exits: 24, vol: 14, invol: 9, to: 29.1 },
+      { name: 'کارگر خدمات اداری', hc: 29, exits: 9, vol: 8, invol: 1, to: 18.5 },
+      { name: 'اپراتور تولید', hc: 81, exits: 8, vol: 4, invol: 4, to: 6.1 },
+      { name: 'نگهبان', hc: 18, exits: 6, vol: 5, invol: 0, to: 19.7 },
+      { name: 'تکنسین نگهداری و تعمیرات', hc: 10, exits: 3, vol: 2, invol: 1, to: 15.9 },
+      { name: 'مدیر محصول', hc: 5, exits: 3, vol: 2, invol: 0, to: 37.5 },
+      { name: 'کارگر رستوران', hc: 3, exits: 3, vol: 1, invol: 2, to: 50.0 },
+      { name: 'رئیس تولید', hc: 3, exits: 2, vol: 1, invol: 1, to: 26.7 },
+      { name: 'کارگر سکو شیر', hc: 4, exits: 2, vol: 1, invol: 0, to: 26.4 },
+      { name: 'کارشناس برنامه‌ریزی تولید', hc: 5, exits: 2, vol: 1, invol: 1, to: 21.8 },
+      { name: 'بازرس کنترل کیفیت', hc: 8, exits: 2, vol: 2, invol: 0, to: 11.4 },
+      { name: 'تکنسین تاسیسات', hc: 6, exits: 1, vol: 1, invol: 0, to: 8.8 },
+      { name: 'اپراتور انبار', hc: 12, exits: 1, vol: 1, invol: 0, to: 4.9 },
+      { name: 'سرکارگر تولید', hc: 16, exits: 1, vol: 0, invol: 0, to: 3.0 },
+    ];
+
+    const FORECAST_MONTHS = [
+      { m: 'آذر ۴۰۵', idx: 0.77, lead: 'آبان ۴۰۵' },
+      { m: 'دی ۴۰۵', idx: 1.61, lead: 'آذر ۴۰۵' },
+      { m: 'بهمن ۴۰۵', idx: 1.00, lead: 'دی ۴۰۵' },
+      { m: 'اسفند ۴۰۵', idx: 1.13, lead: 'بهمن ۴۰۵' },
+      { m: 'فروردین ۴۰۶', idx: 1.01, lead: 'اسفند ۴۰۵' },
+      { m: 'اردیبهشت ۴۰۶', idx: 1.24, lead: 'فروردین ۴۰۶' },
+      { m: 'خرداد ۴۰۶', idx: 0.78, lead: 'اردیبهشت ۴۰۶' },
+      { m: 'تیر ۴۰۶', idx: 0.71, lead: 'خرداد ۴۰۶' },
+      { m: 'مرداد ۴۰۶', idx: 0.78, lead: 'تیر ۴۰۶' },
+      { m: 'شهریور ۴۰۶', idx: 0.82, lead: 'مرداد ۴۰۶' },
+      { m: 'مهر ۴۰۶', idx: 0.98, lead: 'شهریور ۴۰۶' },
+      { m: 'آبان ۴۰۶', idx: 1.04, lead: 'مهر ۴۰۶' },
+    ];
+
+    const ROLE_SHARES = [
+      { name: 'کارگر تولید', share: 0.626, color: 'bg-rose-600' },
+      { name: 'کارگر انبار', share: 0.086, color: 'bg-amber-600' },
+      { name: 'خدمات و انتظامات', share: 0.054, color: 'bg-sky-600' },
+      { name: 'اپراتور و تکنسین', share: 0.047, color: 'bg-emerald-600' },
+      { name: 'کارشناس، ستاد و قنادی', share: 0.187, color: 'bg-indigo-600' },
+    ];
+
+    Chart.defaults.font.family = "'Vazirmatn', 'Noto Sans Arabic', 'Tahoma', sans-serif";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = '#334155';
+
+    const charts = {};
+    const initializedTabs = new Set();
+
+    function destroyChart(key) {
+      if (charts[key]) {
+        charts[key].destroy();
+        delete charts[key];
+      }
+    }
+
+    // ── 2. Tab 1: Overview Charts & Period Filter ────────────────────────────
+    function renderOverview(period = 'all') {
+      const subset = period === 'all' ? MONTHLY : MONTHLY.filter(r => r.yr === period);
+      const avgHc = subset.reduce((s, r) => s + r.hc, 0) / subset.length;
+      const totHires = subset.reduce((s, r) => s + r.hires, 0);
+      const totExits = subset.reduce((s, r) => s + r.exits, 0);
+      const annTo = (totExits / avgHc) * (12 / subset.length) * 100;
+      const ret = 100 - annTo;
+
+      document.getElementById('kpi-hc').textContent = `${avgHc.toFixed(1)} نفر`;
+      document.getElementById('kpi-to').textContent = `${annTo.toFixed(1)}٪`;
+      document.getElementById('kpi-flows').textContent = `${totHires} ورودی / ${totExits} خروجی`;
+      document.getElementById('kpi-ret').textContent = `${ret.toFixed(1)}٪`;
+
+      if (period === 'y1') {
+        document.getElementById('kpi-hc-sub').textContent = 'رشد از ۵۶۲ به ۵۸۲ نفر (+۵۶ انتقال قنادی)';
+        document.getElementById('kpi-to-sub').textContent = 'فاز ریزش بالا در سال اول (۱۷۵ خروجی)';
+        document.getElementById('kpi-flows-sub').textContent = 'خالص واقعی سال اول: ۳۹- نفر';
+        document.getElementById('kpi-ret-sub').textContent = 'نرخ ماندگاری سال اول';
+      } else if (period === 'y2') {
+        document.getElementById('kpi-hc-sub').textContent = 'رشد ارگانیک مستمر تا ۶۴۷ نفر در آبان ۴۰۵';
+        document.getElementById('kpi-to-sub').textContent = 'کاهش ۴۸٪ نسبت به سال اول (معجزه تثبیت)';
+        document.getElementById('kpi-flows-sub').textContent = 'خالص واقعی سال دوم: +۶۵ نفر (مازاد جذب)';
+        document.getElementById('kpi-ret-sub').textContent = 'جهش +۱۴.۵ واحد درصدی نسبت به سال اول';
+      } else {
+        document.getElementById('kpi-hc-sub').textContent = 'پایان دوره: ۶۴۷ نفر (+۲۹ ارگانیک + ۵۶ انتقال)';
+        document.getElementById('kpi-to-sub').textContent = 'افت از ۳۰.۳٪ سال اول به ۱۵.۸٪ سال دوم';
+        document.getElementById('kpi-flows-sub').textContent = 'خالص جذب واقعی: +۲۶ نفر (بدون انتقال قنادی)';
+        document.getElementById('kpi-ret-sub').textContent = 'جهش +۱۴.۵ واحد درصدی در سال دوم (۸۴.۲٪)';
+      }
+
+      destroyChart('monthlyDual');
+      charts.monthlyDual = new Chart(document.getElementById('chart-monthly-dual'), {
+        data: {
+          labels: subset.map(r => r.m),
+          datasets: [
+            {
+              type: 'line',
+              label: 'پرسنل فعال (نفر)',
+              data: subset.map(r => r.hc),
+              borderColor: '#0f2544',
+              backgroundColor: '#0f2544',
+              borderWidth: 2.8,
+              tension: 0.3,
+              pointRadius: 3.5,
+              yAxisID: 'y1',
+            },
+            {
+              type: 'bar',
+              label: 'نرخ ترن‌اور ماهانه (%)',
+              data: subset.map(r => r.to),
+              backgroundColor: subset.map(r => r.yr === 'y1' ? 'rgba(217, 119, 6, 0.78)' : 'rgba(5, 150, 105, 0.78)'),
+              borderRadius: 5,
+              yAxisID: 'y',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: { position: 'right', title: { display: true, text: 'ترن‌اور ماهانه (%)' }, min: 0, max: 7 },
+            y1: { position: 'left', title: { display: true, text: 'پرسنل فعال' }, min: 520, max: 670, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+
+      if (!charts.y1y2) {
+        charts.y1y2 = new Chart(document.getElementById('chart-y1-y2'), {
+          type: 'bar',
+          data: {
+            labels: ['ترن‌اور کل (۴۸٪-)', 'داوطلبانه (۳۳٪-)', 'غیرداوطلبانه (۷۲٪-)'],
+            datasets: [
+              { label: 'سال اول (دی ۴۰۳–آذر ۴۰۴)', data: [30.3, 17.7, 10.7], backgroundColor: '#94a3b8', borderRadius: 6 },
+              { label: 'سال دوم (دی ۴۰۴–آبان ۴۰۵)', data: [15.8, 11.9, 3.1], backgroundColor: '#0f2544', borderRadius: 6 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 35, title: { display: true, text: 'درصد سالانه' } } },
+          },
+        });
+      }
+
+      destroyChart('hiresExits');
+      charts.hiresExits = new Chart(document.getElementById('chart-hires-exits'), {
+        type: 'bar',
+        data: {
+          labels: subset.map(r => r.m),
+          datasets: [
+            { label: 'استخدام واقعی', data: subset.map(r => r.hires), backgroundColor: '#0284c7', borderRadius: 4 },
+            { label: 'کل خروجی', data: subset.map(r => r.exits), backgroundColor: '#e11d48', borderRadius: 4 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'تعداد نفر' } } },
+        },
+      });
+    }
+
+    // ── 3. Tab 2: Hidden Insights Charts ─────────────────────────────────────
+    function renderInsightsTab() {
+      if (initializedTabs.has('insights')) return;
+      initializedTabs.add('insights');
+
+      charts.survival = new Chart(document.getElementById('chart-survival'), {
+        type: 'line',
+        data: {
+          labels: ['روز ۰', 'روز ۳۰', 'روز ۶۰', 'روز ۹۰', 'روز ۱۲۰', 'روز ۱۸۰', 'روز ۲۷۰', 'روز ۳۶۵'],
+          datasets: [{
+            label: 'درصد ماندگاری ورودی‌های جدید (N=136)',
+            data: [100, 80.9, 72.1, 68.4, 65.4, 58.8, 52.9, 46.3],
+            borderColor: '#dc2626',
+            backgroundColor: 'rgba(220, 38, 38, 0.12)',
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 5,
+            pointBackgroundColor: '#991b1b',
+            tension: 0.25,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 30, max: 105, title: { display: true, text: 'درصد باقی‌مانده در سازمان' } } },
+        },
+      });
+
+      charts.mobility = new Chart(document.getElementById('chart-mobility'), {
+        type: 'bar',
+        data: {
+          labels: ['ارتقا از کارگر به اپراتور (۳۳ نفر)', 'ارتقای رده سازمانی (۳۶ نفر)', 'جابه‌جایی شغلی داخلی (۱۱۴ نفر)', 'بدون تغییر شغلی (۸۱۱ نفر)'],
+          datasets: [{
+            label: 'نرخ ماندگاری فعلی (%)',
+            data: [100.0, 100.0, 99.1, 65.8],
+            backgroundColor: ['#059669', '#10b981', '#0ea5e9', '#94a3b8'],
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { min: 0, max: 105, title: { display: true, text: 'درصد ماندگاری' } } },
+        },
+      });
+
+      charts.genderReason = new Chart(document.getElementById('chart-gender-reason'), {
+        type: 'bar',
+        data: {
+          labels: ['استعفا', 'عدم تمدید توسط کارفرما', 'ترک کار بدون اطلاع', 'عدم شروع به کار'],
+          datasets: [
+            { label: 'سهم در خروجی مردان (%)', data: [37.4, 24.2, 29.7, 2.7], backgroundColor: '#1e4976', borderRadius: 5 },
+            { label: 'سهم در خروجی زنان (%)', data: [42.7, 33.3, 13.5, 3.1], backgroundColor: '#ec4899', borderRadius: 5 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 50, title: { display: true, text: 'سهم از کل خروجی همان جنسیت (%)' } } },
+        },
+      });
+
+      charts.localParadox = new Chart(document.getElementById('chart-local-paradox'), {
+        type: 'bar',
+        data: {
+          labels: ['کل سازمان', 'فقط شغل کارگر تولید (کنترل‌شده)'],
+          datasets: [
+            { label: 'بومی (البرز و تهران)', data: [27.9, 49.1], backgroundColor: '#d97706', borderRadius: 6 },
+            { label: 'غیربومی (سایر استان‌ها)', data: [22.2, 38.0], backgroundColor: '#059669', borderRadius: 6 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 58, title: { display: true, text: 'نرخ ترن‌اور سالانه (%)' } } },
+        },
+      });
+    }
+
+    // ── 4. Tab 3: Departments & Jobs ─────────────────────────────────────────
+    function renderJobsTable(search = '', risk = 'all') {
+      const tbody = document.getElementById('jobs-table-body');
+      const filtered = JOBS_DATA.filter(j => {
+        const matchText = !search || j.name.includes(search);
+        const tier = j.to >= 25 ? 'high' : (j.to >= 15 ? 'med' : 'low');
+        return matchText && (risk === 'all' || tier === risk);
+      });
+      tbody.innerHTML = filtered.map(j => {
+        const badge = j.to >= 25
+          ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">بحرانی</span>'
+          : (j.to >= 15
+            ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">متوسط</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">پایدار</span>');
+        const barColor = j.to >= 25 ? 'bg-rose-600' : (j.to >= 15 ? 'bg-amber-500' : 'bg-emerald-600');
+        const barW = Math.min(100, (j.to / 55) * 100);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-bold text-slate-800">${j.name}</td>
+            <td class="py-2.5 px-3 text-center font-semibold">${j.hc}</td>
+            <td class="py-2.5 px-3 text-center font-bold text-slate-900">${j.exits}</td>
+            <td class="py-2.5 px-3 text-center text-slate-600">${j.vol} / ${j.invol}</td>
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-2">
+                <div class="w-24 bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div class="${barColor} h-2 rounded-full" style="width:${barW}%"></div>
+                </div>
+                <span class="font-extrabold text-slate-800">${j.to.toFixed(1)}٪</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-center">${badge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderDeptsTab() {
+      if (initializedTabs.has('depts')) return;
+      initializedTabs.add('depts');
+
+      charts.ccY1Y2 = new Chart(document.getElementById('chart-cc-y1-y2'), {
+        type: 'bar',
+        data: {
+          labels: ['گلوتن‌فری', 'خامه نیمکت', 'انبار محصول', 'انبار مواد', 'شکلات نیمکت', 'آردی نیمکت', 'بیزینس قنادی', 'خدمات اداری'],
+          datasets: [
+            { label: 'سال اول (%)', data: [57.9, 55.3, 15.8, 26.4, 36.1, 45.1, 30.2, 25.1], backgroundColor: '#94a3b8', borderRadius: 4 },
+            { label: 'سال دوم (%)', data: [67.2, 36.0, 19.5, 19.0, 16.5, 14.1, 11.1, 8.3], backgroundColor: ['#dc2626', '#d97706', '#d97706', '#059669', '#059669', '#059669', '#059669', '#059669'], borderRadius: 4 },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, max: 75, title: { display: true, text: 'نرخ ترن‌اور سالانه (%)' } } },
+        },
+      });
+
+      charts.lvlY1Y2 = new Chart(document.getElementById('chart-level-y1-y2'), {
+        type: 'bar',
+        data: {
+          labels: ['کارگر', 'کارشناس ارشد', 'کارمند', 'رئیس', 'کارشناس', 'مدیر', 'تکنسین'],
+          datasets: [
+            { label: 'سال اول (%)', data: [39.1, 17.3, 33.7, 0.0, 24.1, 12.0, 11.6], backgroundColor: '#94a3b8', borderRadius: 4 },
+            { label: 'سال دوم (%)', data: [19.6, 28.0, 18.3, 18.4, 11.0, 9.3, 6.8], backgroundColor: ['#059669', '#dc2626', '#059669', '#dc2626', '#059669', '#059669', '#059669'], borderRadius: 4 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 45, title: { display: true, text: 'ترن‌اور سالانه (%)' } } },
+        },
+      });
+
+      renderJobsTable();
+    }
+
+    // ── 5. Tab 4: Demographics Charts ────────────────────────────────────────
+    function renderDemoTab() {
+      if (initializedTabs.has('demo')) return;
+      initializedTabs.add('demo');
+
+      charts.edu = new Chart(document.getElementById('chart-edu'), {
+        data: {
+          labels: ['دیپلم', 'ابتدایی', 'کارشناس', 'کارشناس ارشد', 'فوق دیپلم', 'دبیرستان'],
+          datasets: [
+            { type: 'bar', label: 'تعداد فعال (آبان ۴۰۵)', data: [253, 214, 87, 36, 31, 17], backgroundColor: '#1e4976', borderRadius: 5, yAxisID: 'y' },
+            { type: 'line', label: 'ترن‌اور سالانه (%)', data: [26.9, 25.6, 21.9, 14.5, 23.4, 12.4], borderColor: '#d97706', backgroundColor: '#d97706', borderWidth: 2.5, pointRadius: 4, yAxisID: 'y1' },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { position: 'right', title: { display: true, text: 'تعداد نفر' } },
+            y1: { position: 'left', min: 0, max: 35, title: { display: true, text: 'ترن‌اور (%)' }, grid: { drawOnChartArea: false } },
+          },
+        },
+      });
+
+      charts.cities = new Chart(document.getElementById('chart-cities'), {
+        type: 'bar',
+        data: {
+          labels: ['تهران (۸۹)', 'کرمانشاه (۲۱)', 'میانه (۱۲)', 'کرج (۱۶۱)', 'زنجان (۱۲)', 'رشت (۱۴)', 'اهواز (۱۴)', 'لاهیجان (۱۲)', 'هشترود (۱۳)', 'تبریز (۱۳)', 'سنقر (۱۲)'],
+          datasets: [{
+            label: 'نرخ ترن‌اور سالانه (%)',
+            data: [29.7, 29.4, 28.7, 27.5, 23.9, 22.2, 18.4, 17.3, 11.6, 4.4, 0.0],
+            backgroundColor: [29.7, 29.4, 28.7, 27.5, 23.9, 22.2, 18.4, 17.3, 11.6, 4.4, 0.0].map(v => v >= 25 ? '#dc2626' : (v >= 18 ? '#d97706' : '#059669')),
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, max: 35, title: { display: true, text: 'درصد ترن‌اور سالانه' } } },
+        },
+      });
+
+      charts.tenure = new Chart(document.getElementById('chart-tenure-compare'), {
+        type: 'bar',
+        data: {
+          labels: ['زیر ۳ ماه', '۳ تا ۶ ماه', '۶ ماه تا ۱ سال', '۱ تا ۲ سال', '۲ تا ۵ سال', 'بالای ۵ سال'],
+          datasets: [
+            { label: 'سهم از پرسنل خارج‌شده (%)', data: [31.3, 13.3, 16.5, 17.3, 15.8, 5.8], backgroundColor: '#e11d48', borderRadius: 5 },
+            { label: 'سهم از پرسنل فعال فعلی (%)', data: [6.0, 4.3, 11.9, 12.1, 34.6, 31.1], backgroundColor: '#059669', borderRadius: 5 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 40, title: { display: true, text: 'سهم درصدی (%)' } } },
+        },
+      });
+    }
+
+    // ── 6. Tab 5: Live Proactive Hiring Simulator ────────────────────────────
+    function updateSimulator() {
+      const targetTo = parseFloat(document.getElementById('sl-to').value) / 100;
+      const growthRate = parseFloat(document.getElementById('sl-growth').value) / 100;
+      const bufferRate = parseFloat(document.getElementById('sl-buf').value) / 100;
+
+      document.getElementById('val-to').textContent = `${(targetTo * 100).toFixed(1)}%`;
+      document.getElementById('val-growth').textContent = `${(growthRate * 100).toFixed(1)}%`;
+      document.getElementById('val-buf').textContent = `${(bufferRate * 100).toFixed(0)}%`;
+
+      let hc = 647;
+      const monthlyGrowth = Math.round((647 * growthRate) / 12);
+      const exitsArr = [];
+      const hiresArr = [];
+      let sumExits = 0, sumGrowth = 0, sumPro = 0;
+
+      FORECAST_MONTHS.forEach(fm => {
+        const expEx = Math.round(hc * (targetTo / 12) * fm.idx);
+        const baseHire = expEx + monthlyGrowth;
+        const proHire = Math.round(baseHire * (1 + bufferRate));
+        exitsArr.push(expEx);
+        hiresArr.push(proHire);
+        sumExits += expEx;
+        sumGrowth += monthlyGrowth;
+        sumPro += proHire;
+        hc += monthlyGrowth;
+      });
+
+      document.getElementById('sim-exits').textContent = `${sumExits} نفر`;
+      document.getElementById('sim-growth').textContent = `${sumGrowth} نفر`;
+      document.getElementById('sim-total').textContent = `${sumPro} نفر`;
+      document.getElementById('sim-endhc').textContent = `${hc} نفر`;
+
+      destroyChart('forecast');
+      charts.forecast = new Chart(document.getElementById('chart-forecast'), {
+        type: 'bar',
+        data: {
+          labels: FORECAST_MONTHS.map(f => f.m),
+          datasets: [
+            { label: 'خروجی پیش‌بینی‌شده', data: exitsArr, backgroundColor: '#d97706', borderRadius: 5 },
+            { label: 'جذب پیش‌دستانه پیشنهادی (با بافر)', data: hiresArr, backgroundColor: '#0f2544', borderRadius: 5 },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'تعداد نفر در ماه' } } },
+        },
+      });
+
+      document.getElementById('role-quota-grid').innerHTML = ROLE_SHARES.map(r => {
+        const q = Math.round(sumPro * r.share);
+        return `
+          <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-slate-700">${r.name}</span>
+              <span class="w-2.5 h-2.5 rounded-full ${r.color}"></span>
+            </div>
+            <div class="text-xl font-extrabold text-slate-900">${q} نفر</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${(r.share * 100).toFixed(1)}٪ از کل سهمیه سالانه</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── 7. Event Wiring ──────────────────────────────────────────────────────
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`tab-${target}`).classList.add('active');
+
+        if (target === 'insights') renderInsightsTab();
+        if (target === 'depts') renderDeptsTab();
+        if (target === 'demo') renderDemoTab();
+        if (target === 'simulator') updateSimulator();
+      });
+    });
+
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.period-btn').forEach(b => {
+          b.classList.remove('bg-[#0f2544]', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-[#0f2544]', 'text-white');
+        renderOverview(btn.dataset.period);
+      });
+    });
+
+    let activeRisk = 'all';
+    document.getElementById('job-search').addEventListener('input', e => {
+      renderJobsTable(e.target.value.trim(), activeRisk);
+    });
+    document.querySelectorAll('.risk-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRisk = btn.dataset.risk;
+        document.querySelectorAll('.risk-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-[#0f2544]'));
+        btn.classList.add('ring-2', 'ring-offset-1', 'ring-[#0f2544]');
+        renderJobsTable(document.getElementById('job-search').value.trim(), activeRisk);
+      });
+    });
+
+    ['sl-to', 'sl-growth', 'sl-buf'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSimulator);
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        if (p === 'base') {
+          document.getElementById('sl-to').value = 15.7;
+          document.getElementById('sl-growth').value = 5.0;
+          document.getElementById('sl-buf').value = 15;
+        } else if (p === 'opt') {
+          document.getElementById('sl-to').value = 12.0;
+          document.getElementById('sl-growth').value = 5.0;
+          document.getElementById('sl-buf').value = 10;
+        } else if (p === 'growth') {
+          document.getElementById('sl-to').value = 15.7;
+          document.getElementById('sl-growth').value = 10.0;
+          document.getElementById('sl-buf').value = 15;
+        }
+        updateSimulator();
+      });
+    });
+
+    // ── 0. Salted SHA-256 Auth Gate (No plaintext password in source) ────────
+    const AUTH_SALT = "bhrgl_hr_2026::";
+    const AUTH_HASH = "31340c140755154b7478b14d9bc7ff1b2fd485539038190e9f06f1f18838b02d";
+    const AUTH_KEY = "bhrgl_hr_unlocked_v1";
+
+    function sha256Fallback(ascii) {
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      const maxWord = Math.pow(2, 32);
+      let result = '';
+      const words = [];
+      const bytes = new TextEncoder().encode(ascii);
+      const bitLen = bytes.length * 8;
+      const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const k = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const padded = new Uint8Array(((bytes.length + 9 + 63) & ~63));
+      padded.set(bytes);
+      padded[bytes.length] = 0x80;
+      const view = new DataView(padded.buffer);
+      view.setUint32(padded.length - 8, Math.floor(bitLen / maxWord), false);
+      view.setUint32(padded.length - 4, bitLen >>> 0, false);
+      for (let i = 0; i < padded.length; i += 64) {
+        for (let j = 0; j < 16; j++) words[j] = view.getUint32(i + j * 4, false);
+        for (let j = 16; j < 64; j++) {
+          const s0 = rightRotate(words[j-15], 7) ^ rightRotate(words[j-15], 18) ^ (words[j-15] >>> 3);
+          const s1 = rightRotate(words[j-2], 17) ^ rightRotate(words[j-2], 19) ^ (words[j-2] >>> 10);
+          words[j] = (words[j-16] + s0 + words[j-7] + s1) >>> 0;
+        }
+        let [a,b,c,d,e,f,g,h] = hash;
+        for (let j = 0; j < 64; j++) {
+          const S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const temp1 = (h + S1 + ch + k[j] + words[j]) >>> 0;
+          const S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + temp1) >>> 0; d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+        }
+        hash[0] = (hash[0] + a) >>> 0; hash[1] = (hash[1] + b) >>> 0;
+        hash[2] = (hash[2] + c) >>> 0; hash[3] = (hash[3] + d) >>> 0;
+        hash[4] = (hash[4] + e) >>> 0; hash[5] = (hash[5] + f) >>> 0;
+        hash[6] = (hash[6] + g) >>> 0; hash[7] = (hash[7] + h) >>> 0;
+      }
+      for (let i = 0; i < 8; i++) result += hash[i].toString(16).padStart(8, '0');
+      return result;
+    }
+
+    async function computeSaltedHash(input) {
+      const payload = AUTH_SALT + input;
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      return sha256Fallback(payload);
+    }
+
+    let dashboardMounted = false;
+    function unlockDashboard() {
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-password').value = '';
+      try { sessionStorage.setItem(AUTH_KEY, AUTH_HASH); } catch (e) {}
+      if (!dashboardMounted) {
+        dashboardMounted = true;
+        renderOverview('all');
+      }
+    }
+
+    function lockDashboard() {
+      try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.getElementById('auth-password').focus();
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const val = document.getElementById('auth-password').value;
+      const digest = await computeSaltedHash(val);
+      if (digest === AUTH_HASH) {
+        unlockDashboard();
+      } else {
+        const err = document.getElementById('auth-error');
+        err.classList.remove('hidden');
+        document.getElementById('auth-password').select();
+      }
+    });
+
+    document.getElementById('toggle-pwd-vis').addEventListener('click', () => {
+      const inp = document.getElementById('auth-password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('lock-dashboard-btn').addEventListener('click', lockDashboard);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      let cached = null;
+      try { cached = sessionStorage.getItem(AUTH_KEY); } catch (e) {}
+      if (cached === AUTH_HASH) {
+        unlockDashboard();
+      } else {
+        document.getElementById('auth-password').focus();
+      }
+    });
+  </script>
+</body>
+</html>
