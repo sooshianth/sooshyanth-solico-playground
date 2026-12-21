@@ -1,0 +1,9 @@
+# فایل‌های خام و بدون رمز هرگز نباید به گیت‌هاب پوش شوند
+src/
+dashboards.json
+build.py
+.env
+*.local
+__pycache__/
+.DS_Store
+Thumbs.db
